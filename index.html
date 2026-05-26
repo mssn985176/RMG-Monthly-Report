@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RMG Search Revenue Tracker</title>
+    <link rel="preconnect" href="https://unpkg.com" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <span class="brand-mark">R</span>
+        <div>
+          <strong>RMG Search</strong>
+          <span>Revenue Tracker</span>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-section="dashboard">
+          <i data-lucide="layout-dashboard"></i>
+          Dashboard
+        </button>
+        <button class="nav-item" data-section="customers">
+          <i data-lucide="building-2"></i>
+          Customers
+        </button>
+        <button class="nav-item" data-section="employees">
+          <i data-lucide="users"></i>
+          Employees
+        </button>
+        <button class="nav-item" data-section="pipeline">
+          <i data-lucide="git-pull-request-arrow"></i>
+          Pipeline
+        </button>
+        <button class="nav-item" data-section="invoices">
+          <i data-lucide="receipt-text"></i>
+          Invoices
+        </button>
+        <button class="nav-item" data-section="reports">
+          <i data-lucide="chart-column-big"></i>
+          Reports
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span>Monthly target</span>
+        <strong>$185,000</strong>
+        <div class="meter"><span style="width: 76%"></span></div>
+      </div>
+    </aside>
+
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Operations command center</p>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+        <div class="topbar-actions">
+          <label class="search">
+            <i data-lucide="search"></i>
+            <input id="globalSearch" type="search" placeholder="Search customers, employees, invoices" />
+          </label>
+          <button class="icon-button" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
+            <i data-lucide="moon"></i>
+          </button>
+          <button class="primary-button" id="newRecordButton">
+            <i data-lucide="plus"></i>
+            New record
+          </button>
+        </div>
+      </header>
+
+      <section class="content-section active" id="dashboard">
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <span>Booked revenue</span>
+            <strong>$140,600</strong>
+            <small class="positive">+18.4% vs last month</small>
+          </article>
+          <article class="kpi-card">
+            <span>Active customers</span>
+            <strong>42</strong>
+            <small class="positive">6 added this quarter</small>
+          </article>
+          <article class="kpi-card">
+            <span>Open placements</span>
+            <strong>87</strong>
+            <small>21 closing this week</small>
+          </article>
+          <article class="kpi-card">
+            <span>Outstanding invoices</span>
+            <strong>$32,450</strong>
+            <small class="warning">5 past due</small>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel wide">
+            <div class="panel-header">
+              <div>
+                <h2>Revenue Trend</h2>
+                <p>Booked revenue by month</p>
+              </div>
+              <select id="chartRange" aria-label="Chart range">
+                <option>Last 6 months</option>
+                <option>Year to date</option>
+                <option>Last 12 months</option>
+              </select>
+            </div>
+            <div class="bar-chart" aria-label="Revenue bar chart">
+              <span style="height: 50%"><b>Dec</b></span>
+              <span style="height: 62%"><b>Jan</b></span>
+              <span style="height: 45%"><b>Feb</b></span>
+              <span style="height: 76%"><b>Mar</b></span>
+              <span style="height: 68%"><b>Apr</b></span>
+              <span style="height: 88%"><b>May</b></span>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Priority Actions</h2>
+                <p>Items needing attention</p>
+              </div>
+            </div>
+            <ul class="action-list">
+              <li><span></span>Follow up with Acme HR on invoice RMG-1048</li>
+              <li><span></span>Schedule recruiter capacity review</li>
+              <li><span></span>Confirm fee terms for NovaTech expansion</li>
+              <li><span></span>Approve May commission adjustments</li>
+            </ul>
+          </section>
+        </div>
+      </section>
+
+      <section class="content-section" id="customers">
+        <div class="section-toolbar">
+          <h2>Customer Section</h2>
+          <button class="secondary-button" data-open-modal="customer"><i data-lucide="user-plus"></i>Add customer</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Industry</th>
+                <th>Revenue</th>
+                <th>Status</th>
+                <th>Owner</th>
+              </tr>
+            </thead>
+            <tbody id="customerRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="content-section" id="employees">
+        <div class="section-toolbar">
+          <h2>Employee Section</h2>
+          <button class="secondary-button" data-open-modal="employee"><i data-lucide="badge-plus"></i>Add employee</button>
+        </div>
+        <div class="employee-grid" id="employeeCards"></div>
+      </section>
+
+      <section class="content-section" id="pipeline">
+        <div class="section-toolbar">
+          <h2>Lead Pipeline</h2>
+          <button class="secondary-button" data-open-modal="deal"><i data-lucide="circle-dollar-sign"></i>Add deal</button>
+        </div>
+        <div class="pipeline-board" id="pipelineBoard"></div>
+      </section>
+
+      <section class="content-section" id="invoices">
+        <div class="section-toolbar">
+          <h2>Invoice Tracking</h2>
+          <button class="secondary-button"><i data-lucide="download"></i>Export CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Invoice</th>
+                <th>Customer</th>
+                <th>Amount</th>
+                <th>Due date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="invoiceRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="content-section" id="reports">
+        <div class="section-toolbar">
+          <h2>Reports</h2>
+          <button class="secondary-button"><i data-lucide="file-chart-column"></i>Generate report</button>
+        </div>
+        <div class="reports-grid">
+          <article class="panel">
+            <h3>Revenue by channel</h3>
+            <div class="donut" aria-label="Revenue by channel chart"></div>
+            <div class="legend">
+              <span><b class="c1"></b>Retained search</span>
+              <span><b class="c2"></b>Contingency</span>
+              <span><b class="c3"></b>Contract hiring</span>
+            </div>
+          </article>
+          <article class="panel">
+            <h3>Team leaderboard</h3>
+            <ol class="leaderboard" id="leaderboard"></ol>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="recordModal">
+      <form method="dialog" class="modal-card">
+        <div class="panel-header">
+          <div>
+            <h2 id="modalTitle">Add Record</h2>
+            <p>Capture quick tracker details</p>
+          </div>
+          <button class="icon-button" value="cancel" aria-label="Close"><i data-lucide="x"></i></button>
+        </div>
+        <label>
+          Name
+          <input id="recordName" required placeholder="Enter name" />
+        </label>
+        <label>
+          Value
+          <input id="recordValue" placeholder="Revenue, role, or note" />
+        </label>
+        <label>
+          Status
+          <select id="recordStatus">
+            <option>Active</option>
+            <option>Pending</option>
+            <option>At risk</option>
+          </select>
+        </label>
+        <menu>
+          <button class="secondary-button" value="cancel">Cancel</button>
+          <button class="primary-button" id="saveRecord" value="default">Save</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
